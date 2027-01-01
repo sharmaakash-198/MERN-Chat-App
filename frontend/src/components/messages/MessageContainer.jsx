@@ -1,28 +1,62 @@
 import { useEffect } from "react";
+import { IoArrowBack } from "react-icons/io5";
 import useConversation from "../../zustand/useConversation";
 import MessageInput from "./MessageInput";
 import Messages from "./Messages";
 import { TiMessages } from "react-icons/ti";
 import { useAuthContext } from "../../context/AuthContext";
+import { useSocketContext } from "../../context/SocketContext";
 
 const MessageContainer = () => {
-	const { selectedConversation, setSelectedConversation } = useConversation();
+	const { selectedConversation, setSelectedConversation, typingUsers } = useConversation();
+	const { onlineUsers } = useSocketContext();
 
 	useEffect(() => {
 		// cleanup function (unmounts)
 		return () => setSelectedConversation(null);
 	}, [setSelectedConversation]);
 
+	const isOnline = selectedConversation ? onlineUsers.includes(selectedConversation._id) : false;
+	const isTyping = selectedConversation ? Boolean(typingUsers[String(selectedConversation._id)]) : false;
+
 	return (
-		<div className='md:min-w-[450px] flex flex-col'>
+		<div className={`${!selectedConversation ? "hidden md:flex" : "flex"} flex-1 min-w-0 flex-col`}>
 			{!selectedConversation ? (
 				<NoChatSelected />
 			) : (
 				<>
 					{/* Header */}
-					<div className='bg-slate-500 px-4 py-2 mb-2'>
-						<span className='label-text'>To:</span>{" "}
-						<span className='text-gray-900 font-bold'>{selectedConversation.fullName}</span>
+					<div className='bg-slate-600/80 px-4 py-2 mb-2 flex items-center gap-3'>
+						<button
+							type='button'
+							aria-label='Back to conversations'
+							onClick={() => setSelectedConversation(null)}
+							className='md:hidden text-white hover:text-sky-300 p-1 rounded'
+						>
+							<IoArrowBack className='w-5 h-5' />
+						</button>
+						<div className={`avatar ${isOnline ? "online" : ""}`}>
+							<div className='w-9 rounded-full'>
+								<img
+									src={selectedConversation.profilePic}
+									alt={`${selectedConversation.fullName} avatar`}
+								/>
+							</div>
+						</div>
+						<div className='flex flex-col min-w-0'>
+							<span className='text-white font-bold truncate'>{selectedConversation.fullName}</span>
+							<span
+								className={`text-xs ${
+									isTyping
+										? "text-emerald-300 italic"
+										: isOnline
+											? "text-emerald-300"
+											: "text-gray-300"
+								}`}
+							>
+								{isTyping ? "typing..." : isOnline ? "Online" : "Offline"}
+							</span>
+						</div>
 					</div>
 					<Messages />
 					<MessageInput />

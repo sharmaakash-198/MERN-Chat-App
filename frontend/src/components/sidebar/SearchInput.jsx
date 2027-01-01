@@ -1,38 +1,50 @@
-import { useState } from "react";
-import { IoSearchSharp } from "react-icons/io5";
+import { IoClose, IoSearchSharp } from "react-icons/io5";
 import useConversation from "../../zustand/useConversation";
-import useGetConversations from "../../hooks/useGetConversations";
 import toast from "react-hot-toast";
 
 const SearchInput = () => {
-	const [search, setSearch] = useState("");
-	const { setSelectedConversation } = useConversation();
-	const { conversations } = useGetConversations();
+	const { conversations, searchQuery, setSearchQuery, setSelectedConversation } = useConversation();
 
 	const handleSubmit = (e) => {
 		e.preventDefault();
-		if (!search) return;
-		if (search.length < 3) {
-			return toast.error("Search term must be at least 3 characters long");
-		}
+		const trimmed = searchQuery.trim().toLowerCase();
+		if (!trimmed) return;
 
-		const conversation = conversations.find((c) => c.fullName.toLowerCase().includes(search.toLowerCase()));
+		const conversation = conversations.find(
+			(c) => c.fullName.toLowerCase().includes(trimmed) || c.username.toLowerCase().includes(trimmed)
+		);
 
 		if (conversation) {
 			setSelectedConversation(conversation);
-			setSearch("");
-		} else toast.error("No such user found!");
+			setSearchQuery("");
+		} else {
+			toast.error("No such user found!");
+		}
 	};
+
 	return (
 		<form onSubmit={handleSubmit} className='flex items-center gap-2'>
-			<input
-				type='text'
-				placeholder='Search…'
-				className='input input-bordered rounded-full'
-				value={search}
-				onChange={(e) => setSearch(e.target.value)}
-			/>
-			<button type='submit' className='btn btn-circle bg-sky-500 text-white'>
+			<div className='relative flex-1'>
+				<input
+					type='text'
+					placeholder='Search users…'
+					aria-label='Search users'
+					className='input input-bordered rounded-full w-full pr-9'
+					value={searchQuery}
+					onChange={(e) => setSearchQuery(e.target.value)}
+				/>
+				{searchQuery && (
+					<button
+						type='button'
+						aria-label='Clear search'
+						onClick={() => setSearchQuery("")}
+						className='absolute inset-y-0 end-3 flex items-center text-gray-400 hover:text-white'
+					>
+						<IoClose className='w-4 h-4' />
+					</button>
+				)}
+			</div>
+			<button type='submit' aria-label='Search' className='btn btn-circle bg-sky-500 text-white shrink-0'>
 				<IoSearchSharp className='w-6 h-6 outline-none' />
 			</button>
 		</form>

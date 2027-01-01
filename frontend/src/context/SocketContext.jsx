@@ -4,6 +4,7 @@ import io from "socket.io-client";
 
 const SocketContext = createContext();
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useSocketContext = () => {
 	return useContext(SocketContext);
 };
@@ -12,29 +13,24 @@ export const SocketContextProvider = ({ children }) => {
 	const [socket, setSocket] = useState(null);
 	const [onlineUsers, setOnlineUsers] = useState([]);
 	const { authUser } = useAuthContext();
+	const userId = authUser?._id;
 
 	useEffect(() => {
-		if (authUser) {
-			// const newSocket = io("http://localhost:4000", {
-			// 	query: {
-			// 		userId: authUser._id,
-			// 	},
-			// });
-			
-			const URL =
-			import.meta.env.VITE_SOCKET_URL || window.location.origin;
-			
+		if (userId) {
+			const URL = import.meta.env.VITE_SOCKET_URL || window.location.origin;
+
 			const newSocket = io(URL, {
-				query: {
-					userId: authUser._id,
-				},
+				withCredentials: true,
 			});
-			{/* above will be used in production */}
-			
+
 			setSocket(newSocket);
 
 			newSocket.on("getOnlineUsers", (users) => {
 				setOnlineUsers(users);
+			});
+
+			newSocket.on("connect_error", (err) => {
+				console.error("Socket connection error:", err.message);
 			});
 
 			return () => newSocket.close();
@@ -42,7 +38,7 @@ export const SocketContextProvider = ({ children }) => {
 			setSocket(null);
 			setOnlineUsers([]);
 		}
-	}, [authUser]);
+	}, [userId]);
 
 	return <SocketContext.Provider value={{ socket, onlineUsers }}>{children}</SocketContext.Provider>;
 };

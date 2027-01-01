@@ -23,11 +23,13 @@ const Login = () => {
 
 				<form onSubmit={handleSubmit}>
 					<div>
-						<label className='label p-2'>
+						<label htmlFor='login-username' className='label p-2'>
 							<span className='text-base label-text'>Username</span>
 						</label>
 						<input
+							id='login-username'
 							type='text'
+							autoComplete='username'
 							placeholder='Enter username'
 							className='w-full input input-bordered h-10'
 							value={username}
@@ -36,11 +38,13 @@ const Login = () => {
 					</div>
 
 					<div>
-						<label className='label'>
+						<label htmlFor='login-password' className='label'>
 							<span className='text-base label-text'>Password</span>
 						</label>
 						<input
+							id='login-password'
 							type='password'
+							autoComplete='current-password'
 							placeholder='Enter Password'
 							className='w-full input input-bordered h-10'
 							value={password}

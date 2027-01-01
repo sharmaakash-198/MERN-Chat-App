@@ -32,11 +32,13 @@ const SignUp = () => {
 
 				<form onSubmit={handleSubmit}>
 					<div>
-						<label className='label p-2'>
+						<label htmlFor='signup-fullname' className='label p-2'>
 							<span className='text-base label-text'>Full Name</span>
 						</label>
 						<input
+							id='signup-fullname'
 							type='text'
+							autoComplete='name'
 							placeholder='John Doe'
 							className='w-full input input-bordered  h-10'
 							value={inputs.fullName}
@@ -45,11 +47,13 @@ const SignUp = () => {
 					</div>
 
 					<div>
-						<label className='label p-2 '>
+						<label htmlFor='signup-username' className='label p-2 '>
 							<span className='text-base label-text'>Username</span>
 						</label>
 						<input
+							id='signup-username'
 							type='text'
+							autoComplete='username'
 							placeholder='johndoe'
 							className='w-full input input-bordered h-10'
 							value={inputs.username}
@@ -58,11 +62,13 @@ const SignUp = () => {
 					</div>
 
 					<div>
-						<label className='label'>
+						<label htmlFor='signup-password' className='label'>
 							<span className='text-base label-text'>Password</span>
 						</label>
 						<input
+							id='signup-password'
 							type='password'
+							autoComplete='new-password'
 							placeholder='Enter Password'
 							className='w-full input input-bordered h-10'
 							value={inputs.password}
@@ -71,11 +77,13 @@ const SignUp = () => {
 					</div>
 
 					<div>
-						<label className='label'>
+						<label htmlFor='signup-confirm-password' className='label'>
 							<span className='text-base label-text'>Confirm Password</span>
 						</label>
 						<input
+							id='signup-confirm-password'
 							type='password'
+							autoComplete='new-password'
 							placeholder='Confirm Password'
 							className='w-full input input-bordered h-10'
 							value={inputs.confirmPassword}
@@ -88,7 +96,6 @@ const SignUp = () => {
 					<Link
 						to={"/login"}
 						className='text-sm hover:underline hover:text-blue-600 mt-2 inline-block'
-						href='#'
 					>
 						Already have an account?
 					</Link>

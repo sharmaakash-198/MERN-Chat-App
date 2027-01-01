@@ -7,7 +7,16 @@ import { Toaster } from "react-hot-toast";
 import { useAuthContext } from "./context/AuthContext";
 
 function App() {
-	const { authUser } = useAuthContext();
+	const { authUser, authLoading } = useAuthContext();
+
+	if (authLoading) {
+		return (
+			<div className='p-4 h-screen flex items-center justify-center'>
+				<span className='loading loading-spinner loading-lg'></span>
+			</div>
+		);
+	}
+
 	return (
 		<div className='p-4 h-screen flex items-center justify-center'>
 			<Routes>

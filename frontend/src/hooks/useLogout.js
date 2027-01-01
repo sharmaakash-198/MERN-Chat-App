@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuthContext } from "../context/AuthContext";
 import toast from "react-hot-toast";
+import { parseResponse } from "../utils/parseResponse";
 
 const useLogout = () => {
 	const [loading, setLoading] = useState(false);
@@ -14,10 +15,7 @@ const useLogout = () => {
 				headers: { "Content-Type": "application/json" },
 				credentials: "include",
 			});
-			const data = await res.json();
-			if (data.error) {
-				throw new Error(data.error);
-			}
+			await parseResponse(res);
 
 			sessionStorage.removeItem("chat-user");
 			setAuthUser(null);

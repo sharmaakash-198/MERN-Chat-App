@@ -2,20 +2,21 @@ import { useEffect } from "react";
 import MessageContainer from "../../components/messages/MessageContainer";
 import Sidebar from "../../components/sidebar/Sidebar";
 import { useAuthContext } from "../../context/AuthContext";
+import useListenMessages from "../../hooks/useListenMessages";
 import useConversation from "../../zustand/useConversation";
 
 const Home = () => {
 	const { authUser } = useAuthContext();
-	const { setSelectedConversation, setMessages } = useConversation();
+	const { resetConversationState } = useConversation();
+	useListenMessages();
 
 	useEffect(() => {
-		// Reset conversation and messages when user changes
-		setSelectedConversation(null);
-		setMessages([]);
-	}, [authUser, setSelectedConversation, setMessages]);
+		// Reset conversation state when user changes
+		resetConversationState();
+	}, [authUser, resetConversationState]);
 
 	return (
-		<div className='flex sm:h-[450px] md:h-[550px] rounded-lg overflow-hidden bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0'>
+		<div className='flex w-full max-w-4xl h-[calc(100vh-2rem)] sm:h-[550px] md:h-[600px] rounded-lg overflow-hidden bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0'>
 			<Sidebar />
 			<MessageContainer />
 		</div>
