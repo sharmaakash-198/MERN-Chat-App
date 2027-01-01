@@ -1,20 +1,17 @@
 const MessageSkeleton = () => {
 	return (
-		<>
-			<div className='flex gap-3 items-center'>
-				<div className='skeleton w-10 h-10 rounded-full shrink-0'></div>
-				<div className='flex flex-col gap-1'>
-					<div className='skeleton h-4 w-40'></div>
-					<div className='skeleton h-4 w-40'></div>
+		<div className='space-y-3 my-4 animate-pulse'>
+			<div className='flex items-end gap-2'>
+				<div className='w-7 h-7 rounded-full bg-elevated shrink-0'></div>
+				<div className='space-y-1'>
+					<div className='h-9 w-48 rounded-2xl bg-elevated'></div>
+					<div className='h-9 w-36 rounded-2xl rounded-bl-sm bg-elevated'></div>
 				</div>
 			</div>
-			<div className='flex gap-3 items-center justify-end'>
-				<div className='flex flex-col gap-1'>
-					<div className='skeleton h-4 w-40'></div>
-				</div>
-				<div className='skeleton w-10 h-10 rounded-full shrink-0'></div>
+			<div className='flex items-end justify-end'>
+				<div className='h-9 w-44 rounded-2xl rounded-br-sm bg-elevated'></div>
 			</div>
-		</>
+		</div>
 	);
 };
 export default MessageSkeleton;

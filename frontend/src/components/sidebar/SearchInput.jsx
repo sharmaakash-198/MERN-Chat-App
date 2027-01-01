@@ -18,38 +18,32 @@ const SearchInput = () => {
 			setSelectedConversation(conversation);
 			setSearchQuery("");
 		} else {
-			toast.error("No such user found!");
+			toast.error("No matching user found");
 		}
 	};
 
 	return (
-		<form onSubmit={handleSubmit} className='flex items-center gap-2'>
-			<div className='relative flex-1'>
-				<input
-					type='text'
-					placeholder='Search users…'
-					aria-label='Search users'
-					className='input input-bordered rounded-full w-full pr-9'
-					value={searchQuery}
-					onChange={(e) => setSearchQuery(e.target.value)}
-				/>
-				{searchQuery && (
-					<button
-						type='button'
-						aria-label='Clear search'
-						onClick={() => setSearchQuery("")}
-						className='absolute inset-y-0 end-3 flex items-center text-gray-400 hover:text-white'
-					>
-						<IoClose className='w-4 h-4' />
-					</button>
-				)}
-			</div>
-			<button type='submit' aria-label='Search' className='btn btn-circle bg-sky-500 text-white shrink-0'>
-				<IoSearchSharp className='w-6 h-6 outline-none' />
-			</button>
+		<form onSubmit={handleSubmit} className='relative'>
+			<IoSearchSharp className='w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none' />
+			<input
+				type='text'
+				placeholder='Search conversations'
+				aria-label='Search users'
+				className='w-full h-10 pl-10 pr-9 rounded-xl bg-elevated border border-transparent text-sm text-ink placeholder:text-muted focus:outline-none focus:border-accent-soft focus:bg-surface transition-colors'
+				value={searchQuery}
+				onChange={(e) => setSearchQuery(e.target.value)}
+			/>
+			{searchQuery && (
+				<button
+					type='button'
+					aria-label='Clear search'
+					onClick={() => setSearchQuery("")}
+					className='absolute inset-y-0 right-0 px-3 flex items-center text-muted hover:text-ink transition-colors'
+				>
+					<IoClose className='w-4 h-4' />
+				</button>
+			)}
 		</form>
 	);
 };
 export default SearchInput;
-
-

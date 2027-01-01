@@ -3,6 +3,7 @@ import http from "http";
 import express from "express";
 import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
+import { createCallManager } from "./callHandlers.js";
 
 const app = express();
 
@@ -71,6 +72,7 @@ export const getReceiverSocketIds = (receiverId) => {
 };
 
 const userSocketMap = new Map(); // Map<userId, Set<socketId>>
+const callManager = createCallManager({ io, getReceiverSocketIds });
 
 io.on("connection", (socket) => {
 	console.log("a user connected", socket.id);
@@ -89,6 +91,8 @@ io.on("connection", (socket) => {
 	} else {
 		socket.emit("getOnlineUsers", Array.from(userSocketMap.keys()));
 	}
+
+	callManager.registerHandlers(socket, userId);
 
 	socket.on("typing", ({ receiverId } = {}) => {
 		if (typeof receiverId !== "string" || !receiverId.trim() || receiverId === userId) return;
@@ -118,6 +122,7 @@ io.on("connection", (socket) => {
 				io.emit("userStoppedTyping", { senderId: userId });
 			}
 		}
+		callManager.handleDisconnect(userId, socket.id);
 	});
 });
 
