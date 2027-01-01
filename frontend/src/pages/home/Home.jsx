@@ -1,24 +1,30 @@
 import { useEffect } from "react";
+import CallOverlay from "../../components/call/CallOverlay";
 import MessageContainer from "../../components/messages/MessageContainer";
 import Sidebar from "../../components/sidebar/Sidebar";
 import { useAuthContext } from "../../context/AuthContext";
+import { CallProvider } from "../../context/CallContext";
+import useListenMessages from "../../hooks/useListenMessages";
 import useConversation from "../../zustand/useConversation";
 
 const Home = () => {
 	const { authUser } = useAuthContext();
-	const { setSelectedConversation, setMessages } = useConversation();
+	const { resetConversationState } = useConversation();
+	useListenMessages();
 
 	useEffect(() => {
-		// Reset conversation and messages when user changes
-		setSelectedConversation(null);
-		setMessages([]);
-	}, [authUser, setSelectedConversation, setMessages]);
+		// Reset conversation state when user changes
+		resetConversationState();
+	}, [authUser, resetConversationState]);
 
 	return (
-		<div className='flex sm:h-[450px] md:h-[550px] rounded-lg overflow-hidden bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0'>
-			<Sidebar />
-			<MessageContainer />
-		</div>
+		<CallProvider>
+			<div className='flex h-dvh w-screen bg-canvas overflow-hidden'>
+				<Sidebar />
+				<MessageContainer />
+			</div>
+			<CallOverlay />
+		</CallProvider>
 	);
 };
 export default Home;

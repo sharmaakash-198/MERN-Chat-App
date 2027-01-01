@@ -1,13 +1,22 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useAuthContext } from "../context/AuthContext";
+import { parseResponse } from "../utils/parseResponse";
 
 const useSignup = () => {
 	const [loading, setLoading] = useState(false);
 	const { setAuthUser } = useAuthContext();
 
 	const signup = async ({ fullName, username, password, confirmPassword, gender }) => {
-		const success = handleInputErrors({ fullName, username, password, confirmPassword, gender });
+		const trimmedFullName = fullName.trim();
+		const trimmedUsername = username.trim();
+		const success = handleInputErrors({
+			fullName: trimmedFullName,
+			username: trimmedUsername,
+			password,
+			confirmPassword,
+			gender,
+		});
 		if (!success) return;
 
 		setLoading(true);
@@ -15,14 +24,17 @@ const useSignup = () => {
 			const res = await fetch("/api/auth/signup", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ fullName, username, password, confirmPassword, gender }),
+				body: JSON.stringify({
+					fullName: trimmedFullName,
+					username: trimmedUsername,
+					password,
+					confirmPassword,
+					gender,
+				}),
 				credentials: "include",
 			});
 
-			const data = await res.json();
-			if (data.error) {
-				throw new Error(data.error);
-			}
+			const data = await parseResponse(res);
 			sessionStorage.setItem("chat-user", JSON.stringify(data));
 			setAuthUser(data);
 		} catch (error) {

@@ -7,15 +7,35 @@ import { Toaster } from "react-hot-toast";
 import { useAuthContext } from "./context/AuthContext";
 
 function App() {
-	const { authUser } = useAuthContext();
+	const { authUser, authLoading } = useAuthContext();
+
+	if (authLoading) {
+		return (
+			<div className='h-dvh w-screen bg-canvas flex items-center justify-center'>
+				<span className='loading loading-spinner loading-lg text-accent-soft'></span>
+			</div>
+		);
+	}
+
 	return (
-		<div className='p-4 h-screen flex items-center justify-center'>
+		<div className='h-dvh w-screen bg-canvas text-ink overflow-hidden'>
 			<Routes>
 				<Route path='/' element={authUser ? <Home /> : <Navigate to={"/login"} />} />
 				<Route path='/login' element={authUser ? <Navigate to='/' /> : <Login />} />
 				<Route path='/signup' element={authUser ? <Navigate to='/' /> : <SignUp />} />
 			</Routes>
-			<Toaster />
+			<Toaster
+				position='top-center'
+				toastOptions={{
+					style: {
+						background: "var(--surface)",
+						color: "var(--ink)",
+						border: "1px solid var(--border)",
+						fontSize: "0.875rem",
+						borderRadius: "0.75rem",
+					},
+				}}
+			/>
 		</div>
 	);
 }
